@@ -33,3 +33,7 @@ At c550091: both workflows PASS. KiCad 9.0.9 ERC 0 errors / 0 warnings, 123 phys
 ## Interactive logic candidate
 
 G2: authored native Logisim Evolution CH04.circ with 49 elementary gates, named tunnels, 4 input pins and 6 output pins; 16-state vector included. Independent evaluation of the authored gate graph passed 16/16. Native file loading, exact gate terminal geometry, CLI option and test-vector execution remain unverified; CI added. Next: inspect native test results, correct geometry/tooling as needed, then advance PCB design. No physical layout yet.
+
+## Native Logisim CI audit
+
+At acda4f3, GitHub reported success for all three workflows, but Logisim logs actually contained a CLI error: `--tty requires at least one ...`. The old `-testvector` option was interpreted incorrectly and returned zero. Native testing has NOT passed. Changed to documented `--test-vector` and added strict positive 16-pass/0-fail output assertion, timeout, and artifact logging. Summary format may need adjustment based on actual output. G2 remains open. HDL and schematic workflows remain green. https://github.com/sguzman/collatz-hard/actions/runs/47365026148

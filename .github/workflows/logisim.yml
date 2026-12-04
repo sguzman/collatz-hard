@@ -14,4 +14,14 @@ jobs:
       - run: |
           curl -fL --retry 3 -o /tmp/logisim.jar https://github.com/logisim-evolution/logisim-evolution/releases/download/v3.9.0/logisim-evolution-3.9.0-all.jar
           java -jar /tmp/logisim.jar --help
-      - run: xvfb-run -a java -jar /tmp/logisim.jar -testvector CH04 logic/test-vector.txt logic/CH04.circ
+      - run: |
+          set -o pipefail
+          mkdir -p build/logisim
+          timeout 90s xvfb-run -a java -jar /tmp/logisim.jar --test-vector CH04 logic/test-vector.txt logic/CH04.circ 2>&1 | tee build/logisim/test.log
+          if grep -Ei 'ERROR|exception|failed to|[1-9][0-9]* failed' build/logisim/test.log; then exit 1; fi
+          grep -Ei '16[[:space:]]+passed.*0[[:space:]]+failed|passed:[[:space:]]*16.*failed:[[:space:]]*0' build/logisim/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logisim-evidence
+          path: build/logisim/
