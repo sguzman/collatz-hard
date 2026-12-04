@@ -34,3 +34,7 @@ Keep website small: hardware asset gallery and visualization, not a full educati
 ## Verification and deployment checkpoint
 
 W1–W5 implemented; W6 automated Chromium smoke passed in 47445257212. Screenshot inspection and final human review outstanding. W7 deployment workflow consumes the exact tested artifact, not a rebuilt approximation. Deployment requires Pages enabled with GitHub Actions source; actual public HTTP check pending. After launch and review, stop.
+
+## W7 deployment result
+
+Public site successfully deployed at https://sguzman.github.io/collatz-hard/ via run 47447323808 attempt 2. All automated checks complete. Owner review pending. Known limits: monochrome STEP tessellation, Chromium smoke only, no performance benchmark, screenshot visual review outstanding. For maintenance, rebuild/test and update the pinned artifact run ID in deploy-site.yml; Actions artifact retention applies. No new features planned.
