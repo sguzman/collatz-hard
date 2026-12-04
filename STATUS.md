@@ -73,3 +73,7 @@ At e0c4901, 10 of 11 DRC issues resolved. Only H4/J2 courtyard overlap remained;
 ## Mechanical clearance passed; ground plane experiment
 
 At 71cf3e9 all five workflows passed, 123/123 electrical pad parity, 253 track/via items, zero DRC violations, zero unconnected pads, zero footprint errors with four mounting holes and functional markings. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47391715223/artifacts/15871495780 . Added a separate bottom GND fill candidate stage using native pcbnew, 1 mm inset and provisional 0.3 mm clearance/thermal gap/spokes. Original routed output retained; filled board subject to strict independent KiCad DRC. Native zone API compatibility, thermal connectivity and pour geometry pending. No physical performance claim; keyed connector and power review remain open. Next inspect fill CI and audit power return, then export package. No fabrication.
+
+## Ground plane passed; virtual manufacturing kickoff
+
+At d7fd524 all five workflows passed. Ground-filled board saved/reloaded, existing 253 track/via items retained, zero DRC violations, zero unconnected pads, zero footprint errors; bottom SVG exported. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47392959496/artifacts/15872077533 . Added virtual manufacturing workflow consuming exact run artifact (not rerouting) with strict DRC, Gerber/Excellon/STEP/SVG generation and SHA-256 manifest. Export execution pending; physical review and model completeness pending. No fabrication. Next verify export logs and preserve ground-filled candidate in Git.
