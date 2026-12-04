@@ -33,6 +33,8 @@ for part in source["parts"]:
     x,y,angle = layout["placements"][ref]
     fp.SetPosition(point(x,y))
     fp.SetOrientationDegrees(angle)
+    if ref == "C5":
+        fp.Reference().SetPosition(point(x+1,y+4.0))
     board.Add(fp)
     found = set()
     for pad in fp.Pads():
@@ -76,7 +78,7 @@ def label(s,x,y,size=1.2):
 label("CH-04  REV A",150,99.5)
 for i in range(4):
     x,y,_ = layout["placements"][f"SW{i+1}"]
-    label(f"N{i} / {2**i}",x+3.81,y-4.5,0.9)
+    label(f"N{i} / {2**i}",x+3.81,y-5.8,0.9)
 for i in range(6):
     x,y,_ = layout["placements"][f"D{i+1}"]
     label(f"Y{i} / {2**i}",x+1.27,y-6.0,0.9)
