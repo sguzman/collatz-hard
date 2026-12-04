@@ -14,9 +14,18 @@ jobs:
       - run: |
           mkdir -p build/eda
           kicad-cli version
-          kicad-cli sch export netlist -o build/eda/collatz.net hardware/rev-a/collatz-hard.kicad_sch
+          mkdir -p ~/.config/kicad/9.0
+          cp /usr/share/kicad/template/fp-lib-table ~/.config/kicad/9.0/fp-lib-table
+          kicad-cli sch export netlist --format kicadxml -o build/eda/collatz.xml hardware/rev-a/collatz-hard.kicad_sch
           kicad-cli sch export pdf -o build/eda/collatz.pdf hardware/rev-a/collatz-hard.kicad_sch
-          kicad-cli sch erc --exit-code-violations -o build/eda/erc.rpt hardware/rev-a/collatz-hard.kicad_sch
+          node verification/schematic-netlist.mjs build/eda/collatz.xml
+      - if: always()
+        run: |
+          mkdir -p build/eda
+          rc=0
+          kicad-cli sch erc --exit-code-violations -o build/eda/erc.rpt hardware/rev-a/collatz-hard.kicad_sch || rc=$?
+          cat build/eda/erc.rpt
+          exit "$rc"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
