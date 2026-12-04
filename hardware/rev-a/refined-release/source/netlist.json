@@ -1,0 +1,347 @@
+{
+  "revision": "CH-04 Rev A",
+  "status": "refined candidate; verify native EDA, loading and mechanical fit before digital release",
+  "pin_index": "array index + 1; null = intentionally open output",
+  "parts": [
+    {
+      "ref": "U1",
+      "part": "CD74HC283",
+      "footprint": "Package_DIP:DIP-16_W7.62mm",
+      "pins": [
+        "S1",
+        "N0",
+        "N1",
+        "S0",
+        "N0",
+        "GND",
+        "VCC",
+        "GND",
+        "C4",
+        "S3",
+        "N2",
+        "N3",
+        "S2",
+        "N2",
+        "N1",
+        "VCC"
+      ]
+    },
+    {
+      "ref": "U2",
+      "part": "CD74HC283",
+      "footprint": "Package_DIP:DIP-16_W7.62mm",
+      "pins": [
+        "S5",
+        "GND",
+        "GND",
+        "S4",
+        "GND",
+        "N3",
+        "C4",
+        "GND",
+        null,
+        null,
+        "GND",
+        "GND",
+        null,
+        "GND",
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "ref": "U3",
+      "part": "SN74HC157",
+      "footprint": "Package_DIP:DIP-16_W7.62mm",
+      "pins": [
+        "N0",
+        "N1",
+        "S0",
+        "Y0",
+        "N2",
+        "S1",
+        "Y1",
+        "GND",
+        "Y2",
+        "S2",
+        "N3",
+        "Y3",
+        "S3",
+        "GND",
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "ref": "U4",
+      "part": "SN74HC157",
+      "footprint": "Package_DIP:DIP-16_W7.62mm",
+      "pins": [
+        "N0",
+        "GND",
+        "S4",
+        "Y4",
+        "GND",
+        "S5",
+        "Y5",
+        "GND",
+        null,
+        "GND",
+        "GND",
+        null,
+        "GND",
+        "GND",
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "ref": "J1",
+      "part": "5V IN",
+      "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "pins": [
+        "VCC",
+        "GND"
+      ]
+    },
+    {
+      "ref": "J2",
+      "part": "OUTPUT",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
+      "pins": [
+        "GND",
+        "Y0",
+        "Y1",
+        "Y2",
+        "Y3",
+        "Y4",
+        "Y5"
+      ]
+    },
+    {
+      "ref": "SW1",
+      "part": "SPST",
+      "footprint": "Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm",
+      "pins": [
+        "VCC",
+        "N0"
+      ]
+    },
+    {
+      "ref": "R1",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "N0",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C1",
+      "part": "100nF",
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm",
+      "pins": [
+        "VCC",
+        "GND"
+      ]
+    },
+    {
+      "ref": "SW2",
+      "part": "SPST",
+      "footprint": "Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm",
+      "pins": [
+        "VCC",
+        "N1"
+      ]
+    },
+    {
+      "ref": "R2",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "N1",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C2",
+      "part": "100nF",
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm",
+      "pins": [
+        "VCC",
+        "GND"
+      ]
+    },
+    {
+      "ref": "SW3",
+      "part": "SPST",
+      "footprint": "Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm",
+      "pins": [
+        "VCC",
+        "N2"
+      ]
+    },
+    {
+      "ref": "R3",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "N2",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C3",
+      "part": "100nF",
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm",
+      "pins": [
+        "VCC",
+        "GND"
+      ]
+    },
+    {
+      "ref": "SW4",
+      "part": "SPST",
+      "footprint": "Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm",
+      "pins": [
+        "VCC",
+        "N3"
+      ]
+    },
+    {
+      "ref": "R4",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "N3",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C4",
+      "part": "100nF",
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm",
+      "pins": [
+        "VCC",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C5",
+      "part": "10uF",
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+      "pins": [
+        "VCC",
+        "GND"
+      ]
+    },
+    {
+      "ref": "R5",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "Y0",
+        "LED0"
+      ]
+    },
+    {
+      "ref": "D1",
+      "part": "LED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "pins": [
+        "GND",
+        "LED0"
+      ]
+    },
+    {
+      "ref": "R6",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "Y1",
+        "LED1"
+      ]
+    },
+    {
+      "ref": "D2",
+      "part": "LED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "pins": [
+        "GND",
+        "LED1"
+      ]
+    },
+    {
+      "ref": "R7",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "Y2",
+        "LED2"
+      ]
+    },
+    {
+      "ref": "D3",
+      "part": "LED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "pins": [
+        "GND",
+        "LED2"
+      ]
+    },
+    {
+      "ref": "R8",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "Y3",
+        "LED3"
+      ]
+    },
+    {
+      "ref": "D4",
+      "part": "LED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "pins": [
+        "GND",
+        "LED3"
+      ]
+    },
+    {
+      "ref": "R9",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "Y4",
+        "LED4"
+      ]
+    },
+    {
+      "ref": "D5",
+      "part": "LED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "pins": [
+        "GND",
+        "LED4"
+      ]
+    },
+    {
+      "ref": "R10",
+      "part": "2.2k",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pins": [
+        "Y5",
+        "LED5"
+      ]
+    },
+    {
+      "ref": "D6",
+      "part": "LED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "pins": [
+        "GND",
+        "LED5"
+      ]
+    }
+  ]
+}
