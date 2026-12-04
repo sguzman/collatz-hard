@@ -1,0 +1,27 @@
+name: PCB render and drill audit
+on:
+  push:
+    paths: ['.github/workflows/render-review.yml','hardware/rev-a/audit-drills.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases && sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-packages3d
+      - run: |
+          mkdir -p build/review
+          src=hardware/rev-a/manufacturing-draft/CH04.kicad_pcb
+          /usr/bin/python3 hardware/rev-a/audit-drills.py "$src" hardware/rev-a/manufacturing-draft/drill/collatz-hard.drl | tee build/review/drill-audit.txt
+          kicad-cli pcb render --help
+          kicad-cli pcb render --side top --width 1600 --height 1200 -o build/review/top.png "$src"
+          kicad-cli pcb render --side bottom --width 1600 --height 1200 -o build/review/bottom.png "$src"
+          kicad-cli pcb render --side top --rotate '35,0,25' --width 1600 --height 1200 -o build/review/oblique.png "$src"
+          test -s build/review/top.png && test -s build/review/bottom.png && test -s build/review/oblique.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: board-render-review
+          path: build/review/
