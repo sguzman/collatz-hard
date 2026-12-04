@@ -69,3 +69,7 @@ At 07ad49d, native generation passed with 31 electrical parts + four mechanical 
 ## Mechanical DRC iteration 2
 
 At e0c4901, 10 of 11 DRC issues resolved. Only H4/J2 courtyard overlap remained; routed electrical parity 123/123, 272 track/via items, zero unconnected pads, zero footprint errors. Moved J2 from (192,96) to (195,89) mm: last pin now y=104.24 rather than 111.24, giving substantially more clearance to H4 at (195,115). No rule exemptions. Revalidation pending. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47391191972 .
+
+## Mechanical clearance passed; ground plane experiment
+
+At 71cf3e9 all five workflows passed, 123/123 electrical pad parity, 253 track/via items, zero DRC violations, zero unconnected pads, zero footprint errors with four mounting holes and functional markings. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47391715223/artifacts/15871495780 . Added a separate bottom GND fill candidate stage using native pcbnew, 1 mm inset and provisional 0.3 mm clearance/thermal gap/spokes. Original routed output retained; filled board subject to strict independent KiCad DRC. Native zone API compatibility, thermal connectivity and pour geometry pending. No physical performance claim; keyed connector and power review remain open. Next inspect fill CI and audit power return, then export package. No fabrication.

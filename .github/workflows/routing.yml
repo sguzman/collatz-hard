@@ -32,6 +32,16 @@ jobs:
           grep -E '^\*\* Found 0 DRC violations' build/routing/drc.rpt
           grep -E '^\*\* Found 0 unconnected pads' build/routing/drc.rpt
           grep -E '^\*\* Found 0 Footprint errors' build/routing/drc.rpt
+      - run: |
+          mkdir -p build/routing/ground
+          /usr/bin/python3 hardware/rev-a/fill-ground.py build/routing/collatz-hard.kicad_pcb build/routing/ground/collatz-hard.kicad_pcb
+          cp build/routing/collatz-hard.kicad_pro build/routing/ground/ || true
+          kicad-cli pcb drc --exit-code-violations -o build/routing/ground/drc.rpt build/routing/ground/collatz-hard.kicad_pcb
+          cat build/routing/ground/drc.rpt
+          grep -Fx '** Found 0 DRC violations **' build/routing/ground/drc.rpt
+          grep -Fx '** Found 0 unconnected pads **' build/routing/ground/drc.rpt
+          grep -Fx '** Found 0 Footprint errors **' build/routing/ground/drc.rpt
+          kicad-cli pcb export svg --layers B.Cu,Edge.Cuts -o build/routing/ground/bottom.svg build/routing/ground/collatz-hard.kicad_pcb
       - uses: actions/upload-artifact@v4
         if: always()
         with:
