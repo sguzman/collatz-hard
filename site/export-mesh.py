@@ -6,6 +6,7 @@ from OCP.TCollection import TCollection_ExtendedString
 from OCP.XCAFDoc import XCAFDoc_DocumentTool, XCAFDoc_ColorSurf, XCAFDoc_ColorGen
 from OCP.Quantity import Quantity_Color
 from OCP.TDF import TDF_Label, TDF_LabelSequence
+from OCP.TDataStd import TDataStd_Name
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.Bnd import Bnd_Box
 from OCP.BRepBndLib import BRepBndLib
@@ -56,6 +57,23 @@ def surface(face,loc,rgb):
         if face.Orientation()==TopAbs_REVERSED: b,c=c,b
         faces.append([base+a-1,base+b-1,base+c-1])
         colors.append(rgb)
+def name_of(label):
+    attr=TDataStd_Name()
+    if label.FindAttribute(TDataStd_Name.GetID_s(),attr):
+        return attr.Get().ToExtString()
+    return ""
+# The frozen STEP contains only one explicit COLOUR_RGB (board substrate).
+# Assign a clearly documented illustrative palette to unstyled component bodies.
+def illustrative(name):
+    n=name.lower()
+    for key,rgb in [
+        ("r_axial", [.78,.61,.36]),("sw_dip",[.10,.32,.76]),
+        ("dip-16",[.13,.14,.16]),("led_d3",[.85,.045,.045]),
+        ("c_disc",[.78,.35,.12]),("pinheader",[.19,.19,.20]),
+        ("jst_xh",[.91,.89,.80]),("cp_radial",[.12,.32,.66]),
+        ("pcb",[.22,.38,.28])]:
+        if key in n:return rgb
+    return [.55,.55,.55]
 def walk(label,loc,inherited=None):
     own=label_color(label) or inherited
     if st.IsReference_s(label):
@@ -70,6 +88,9 @@ def walk(label,loc,inherited=None):
     s=st.GetShape_s(label)
     if s.IsNull(): return
     stats["parts"]+=1
+    name=name_of(label)
+    fallback=illustrative(name)
+    print("Part",name,"native",own,"display fallback",fallback,flush=True)
     subcolors=[]
     def collect_sub(parent,base_color):
         for sub in seq(st.GetSubShapes_s,parent):
@@ -100,7 +121,7 @@ def walk(label,loc,inherited=None):
                     break
         rgb=rgb or own
         stats["colored" if rgb else "uncolored"]+=1
-        surface(face,loc,rgb or [.55,.55,.55])
+        surface(face,loc,rgb or fallback)
         ex.Next()
 roots=TDF_LabelSequence()
 st.GetFreeShapes(roots)
@@ -108,11 +129,11 @@ for i in range(1,roots.Length()+1): walk(roots.Value(i),TopLoc_Location())
 palette=collections.Counter(map(tuple,colors))
 print("Assembly extraction:",stats,"palette:",palette.most_common(20),flush=True)
 assert len(vertices)>1000 and len(faces)>1000
-assert len(palette)>=4,"STEP color extraction incomplete"
+assert len(palette)>=6,"Component display palette incomplete"
 assert all(math.isfinite(v) for p in vertices for v in p)
 assert all(0<=i<len(vertices) for f in faces for i in f)
 mesh_bounds=[max(p[i] for p in vertices)-min(p[i] for p in vertices) for i in range(3)]
 assert all(abs(a-b)<.3 for a,b in zip(mesh_bounds,bounds)),(mesh_bounds,bounds)
 with open(os.environ["CH04_MESH"],"w") as f:
-    json.dump({"source":"CH04.step","bounds":bounds,"vertices":vertices,"faces":faces,"colors":colors},f,separators=(",",":"))
+    json.dump({"source":"CH04.step","bounds":bounds,"vertices":vertices,"faces":faces,"colors":colors,"appearance":"Native STEP board color; illustrative component-family colors"},f,separators=(",",":"))
 print("PASS: actual STEP mesh",len(vertices),len(faces),bounds,"colors",len(palette))
