@@ -7,12 +7,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad
+      - run: sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases && sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints
       - run: |
           node hardware/rev-a/generate-schematic.mjs
           git diff --exit-code -- hardware/rev-a/collatz-hard.kicad_sch hardware/rev-a/CH.kicad_sym
       - run: |
           mkdir -p build/eda
+          kicad-cli version
           kicad-cli sch export netlist -o build/eda/collatz.net hardware/rev-a/collatz-hard.kicad_sch
           kicad-cli sch export pdf -o build/eda/collatz.pdf hardware/rev-a/collatz-hard.kicad_sch
           kicad-cli sch erc --exit-code-violations -o build/eda/erc.rpt hardware/rev-a/collatz-hard.kicad_sch

@@ -11,3 +11,7 @@ Scope: one CH-04 Rev A digital design; no fabrication. Baseline established 2026
 - G6: study guide pending.
 
 Next: inspect both CI workflows at latest main SHA; fix observed failures. Implement independent exported-netlist comparator (ignore power flags), review schematic appearance and footprint candidates, then native Logisim circuit and PCB placement. Lock Nix inputs using a real Nix environment. Do not call this fabrication-ready.
+
+## First CI results
+
+At 92567cf: pin model PASS 16/16; Icarus PASS 16/16 and 256/256; GHDL failed because VHDL identifiers are case insensitive (N and n). Renamed generic WIDTH. Schematic regeneration identical; KiCad 7.0.11 failed loading newer schema. CI now requests KiCad 9 via official release PPA; parser compatibility remains to be tested. Lint, SAT, synthesis, ERC and export have not yet passed. Runs: https://github.com/sguzman/collatz-hard/actions/runs/47263353828 and https://github.com/sguzman/collatz-hard/actions/runs/47263354204.
