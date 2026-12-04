@@ -49,3 +49,7 @@ At d97586e all three workflows succeeded, including strict native Logisim test w
 ## First native placement evidence
 
 At 761a6d7: all four workflows green. Real KiCad board saved/reloaded, all 31 footprints and pad nets verified. Diagnostic DRC: 35 violations (31 footprint library registration warnings and four switch reference silkscreen edge warnings), 93 missing connections as expected for unrouted board, zero footprint errors. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47369533365/artifacts/15859182610 . Moved switches 3 mm inward, initialized footprint table, added positive zero non-connectivity DRC violation assertion and DSN routing export plus top SVG. These changes are not yet verified. Next: use DSN with routing engine, import SES, require strict final DRC and parity; mounting holes/power connector/part review still pending. No manufacturing.
+
+## Clean placement and first routing experiment
+
+At f8a36bd all four workflows passed. KiCad 9 placement: 0 DRC violations, 0 footprint errors, 93 unconnected pads; DSN and SVG exported. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47379073692/artifacts/15861244304 . Added pinned checksum-verified Freerouting 2.3.0 offline CLI workflow, SES import and strict DRC assertions. Native routing attempt pending; no routed result claimed. Next inspect routing logs, refine constraints, preserve final board in repository, add mechanical/power review and schematic parity. No fabrication.
