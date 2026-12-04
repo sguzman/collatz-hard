@@ -1,0 +1,16 @@
+name: Digital logic verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  logic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog verilator yosys ghdl make
+      - run: make test
+      - run: make synth
+      - uses: actions/upload-artifact@v4
+        with:
+          name: logic-evidence
+          path: build/
