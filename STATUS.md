@@ -61,3 +61,7 @@ At b11ad06 all five workflows passed. Freerouting completed all 93 connections; 
 ## Mechanical refinement candidate
 
 Preservation workflow 47384064289 succeeded; main 1a49e6c contains all seven original baseline files, including native PCB (199577 bytes), SES, DSN, project, SVG and reports. Added four standard M3 non-plated mounting holes at provisional 5 mm corner offsets and functional silkscreen labels; post-SES saved board pad parity check added. Native generation and DRC remain pending; hole courtyard/label collisions may require relocation. Baseline unchanged. Next inspect CI, refine clearance and power/ground. No fabrication.
+
+## Mechanical DRC iteration 1
+
+At 07ad49d, native generation passed with 31 electrical parts + four mechanical holes; routed board independently matched all 123 electrical pads; imported 274 track/via items, zero unconnected pads and zero footprint errors. Both placement and routed DRC failed with the same 11 issues: H4/J2 courtyard overlap, J2 silkscreen near hole mask and nine text/reference overlaps. Moved J2 4 mm upward, moved power labels to the side, reduced/moved switch labels and moved output labels away from references. No exemptions. New geometry and rerouting pending CI. Baseline unchanged. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47384442856 .
