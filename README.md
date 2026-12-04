@@ -26,4 +26,6 @@ External simulator and native KiCad checks pass in GitHub Actions; Nix lock and 
 
 ## Refined digital package
 
-[Download verified 30-file package](https://github.com/sguzman/collatz-hard/actions/runs/47421210750/artifacts/15888650723) — native PCB, schematic PDF, assembly drawing, Gerbers, separate drill files, STEP and three 3D renders. [Electrical engineering review](docs/electrical-review.md). Earlier manufacturing-draft and renders directories are preserved historical artifacts, not the refined board. Permanent preservation of refined package is pending.
+[Download verified 30-file package](https://github.com/sguzman/collatz-hard/actions/runs/47421210750/artifacts/15888650723) — native PCB, schematic PDF, assembly drawing, Gerbers, separate drill files, STEP and three 3D renders. [Electrical engineering review](docs/electrical-review.md). Earlier manufacturing-draft and renders directories are preserved historical artifacts, not the refined board. [Permanent refined package](hardware/rev-a/refined-release/) is now available in Git.
+
+[![CH-04 refined board](hardware/rev-a/refined-release/views/oblique.png)](hardware/rev-a/refined-release/views/top.png)

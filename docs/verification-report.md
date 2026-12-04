@@ -13,8 +13,8 @@ Digital study only; not released for fabrication. Design source pinned to 8ebb07
 | Combined drill geometry | 127 plated and 4 nonplated holes matched | same export run |
 | Split drill files | both generated and plating header checked | same export run; independent comparison of split coordinates pending |
 | STEP | 31 component references logged; 27,076 STEP entities | same export run; visual completeness not yet checked |
-| Visual review | refined PNGs and PDFs generated | pending consolidated inspection |
-| Permanent preservation | workflow authored | pending verification of bot commit |
+| Visual review | top and oblique PNGs inspected; all 4 switch weights, 6 LED weights, both power polarity labels visible in top view; all 31 electrical bodies appear present | human review, bottom view and PDF inspection outstanding |
+| Permanent preservation | 30 files confirmed in Git | 54739e65d0cff3e5ceea74e020210ca61d82f1b5; preservation run 47423783297 |
 
 ## What this proves and what it does not
 
