@@ -1,0 +1,21 @@
+name: PCB placement verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  placement:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases && sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad kicad-footprints
+      - run: |
+          mkdir -p build/placement
+          /usr/bin/python3 hardware/rev-a/generate-board.py
+          cp hardware/rev-a/collatz-hard.kicad_pcb build/placement/
+          kicad-cli pcb drc -o build/placement/drc.rpt hardware/rev-a/collatz-hard.kicad_pcb
+          cat build/placement/drc.rpt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unrouted-placement
+          path: build/placement/

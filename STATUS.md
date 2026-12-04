@@ -41,3 +41,7 @@ At acda4f3, GitHub reported success for all three workflows, but Logisim logs ac
 ## Native simulation evidence
 
 At b69980c Logisim Evolution 3.9.0 actually ran all 16 vectors: `Passed: 16, Failed: 0`. The wrapper failed because its broad error search matched the AT-SPI accessibility warning, not a circuit failure. Narrowed detection to actual simulator diagnostics and require the exact positive summary. CI wrapper rerun pending. Native G2 functional acceptance met, visual review pending. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47367180751/artifacts/15857291598 . Next: physical footprint inventory and placement generation; no routing or fabrication yet.
+
+## PCB placement kickoff
+
+At d97586e all three workflows succeeded, including strict native Logisim test wrapper (run 47367901639). G2 functional tests complete; GUI review pending. G4: added 31-component provisional placement coordinates, 100x70 mm outline, native pcbnew generator with actual library footprint lookup, pad-number and saved-board connectivity checks, and diagnostic DRC workflow. Native board generation/footprint resolution pending CI. No routed board yet. Next inspect placement CI, correct footprint errors, review geometry and implement routing. Python is restricted to KiCad's native API glue.
