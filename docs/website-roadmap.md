@@ -26,3 +26,7 @@ Landing page: large actual perspective board render, concise explanation, promin
 ## Scope and stopping
 
 Hardware G0–G6 are closed for the digital scope. No physical safety or electrical claims beyond documented checks. Nix environment, real electrical behavior and mechanical fit unverified. Website uses independent tests and avoids rerunning hardware jobs for website-only changes where practical; existing checks must still trigger on hardware changes. W0 now complete; next W1 implementation. After W7, stop. Medium for implementation; High only for architectural changes or actual difficult blockers.
+
+## Owner scope refinement — 2026-12-04
+
+Keep website small: hardware asset gallery and visualization, not a full educational course. W5 becomes concise artifact index and brief component explanations only. W2 compact switch/LED demo; W3 actual schematic and layer views; W4 bounded actual geometry viewer with STEP download and static fallback; W6/W7 basic functional checks and deploy. W1 implemented initial responsive shell and immutable-asset build, CI pending. No additional lessons or features.

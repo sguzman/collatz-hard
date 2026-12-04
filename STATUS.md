@@ -121,3 +121,7 @@ At 953df44 all seven latest workflows passed. Final audit 47425156590 checked 29
 ## Hardware accepted; website W0 established
 
 Owner accepted visual presentation on 2026-12-04 and explicitly noted lack of electrical expertise. Owner authorized website work on High. Hardware G0–G6 closed for digital educational scope (not physical certification). Verified five closeout workflows at ae3c709 and immutable 30-file release already stored at 54739e6. Website roadmap W0–W7 committed; static dependency-free native web stack, exact source assets, real rotatable geometry with bounded conversion attempt, comprehensive learning/QA/deploy gates. Next W1 shell/build. GitHub Pages settings not verified (connector rejected Pages endpoint); deployment may require owner configuration at W7. No new hardware changes. Nix and physical limitations remain recorded.
+
+## Website W1 implementation
+
+Owner narrowed website to a simple hardware asset viewer. Added responsive static gallery with native schematic PDF, four board views, actual artifact links, no external runtime dependencies; Node build verifies all 29 hashes and stages 30 frozen files, checks local HTML references. Added path-scoped site CI. W1 implementation committed, CI pending. Next verify build, add compact demonstrator and bounded genuine geometry viewer; no full lessons. Pages configuration still unverified. Hardware untouched.
