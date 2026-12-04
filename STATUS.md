@@ -129,3 +129,7 @@ Owner narrowed website to a simple hardware asset viewer. Added responsive stati
 ## Website W2 compact demonstration
 
 At 9110af2 all six latest workflows passed including site build 47433529885. Added four keyboard-operable bit switches, six LED indicators, decimal output, two-adder intermediate sums/carry and mux selection, explicit invalid zero, stable-state disclaimer. Shared pure logic module has exhaustive 16-row CSV tests wired into site CI; new run pending. Next compact genuine geometry viewer and basic browser/deployment checks. No hardware changes.
+
+## Website W4 first geometry conversion attempt
+
+At 6f60753 all six CI workflows passed, including exhaustive site logic. Added FreeCAD STEP tessellation macro with bounding-box and geometry checks, dependency-free canvas orbit viewer with mouse/keyboard-operable buttons and native-render/STEP fallback. CI conversion first attempt pending; geometry rendering/performance not yet verified. Monochrome mesh, not color/texture replica. No hardware changes. Next inspect actual conversion logs, bounded retry if needed, browser QA and deployment.

@@ -15,6 +15,15 @@ jobs:
           node-version: '24'
       - run: node site/logic-test.mjs
       - run: node site/build.mjs
+      - name: Convert frozen STEP to browser geometry
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends freecad xvfb xauth
+          export CH04_STEP="$PWD/build/site/assets/mechanical/CH04.step"
+          export CH04_MESH="$PWD/build/site/mesh.json"
+          cp site/export-mesh.py /tmp/ch04-export.FCMacro
+          timeout 90s xvfb-run -a freecad /tmp/ch04-export.FCMacro || test -s "$CH04_MESH"
+          test -s "$CH04_MESH"
       - uses: actions/upload-artifact@v4
         with:
           name: hardware-gallery
