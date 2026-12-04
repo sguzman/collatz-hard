@@ -73,15 +73,15 @@ def label(s,x,y,size=1.2):
     item.SetTextThickness(pcb.FromMM(0.18))
     board.Add(item)
 
-label("CH-04  REV A",150,52.5)
+label("CH-04  REV A",150,99.5)
 for i in range(4):
     x,y,_ = layout["placements"][f"SW{i+1}"]
-    label(f"N{i} / {2**i}",x+3.81,y+4.0,0.8)
+    label(f"N{i} / {2**i}",x+3.81,y-4.5,0.9)
 for i in range(6):
     x,y,_ = layout["placements"][f"D{i+1}"]
     label(f"Y{i} / {2**i}",x+1.27,y-6.0,0.9)
-label("+5V",103.5,75,0.9)
-label("GND",103.5,77.54,0.9)
+label("1 +5V",108,69,0.9)
+label("2 GND",108,81.5,0.9)
 out = here / "collatz-hard.kicad_pcb"
 pcb.SaveBoard(str(out),board)
 # Export a Specctra DSN for the next routing stage. No traces added yet.

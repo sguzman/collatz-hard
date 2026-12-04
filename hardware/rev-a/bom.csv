@@ -3,19 +3,19 @@ U1,CD74HC283,Package_DIP:DIP-16_W7.62mm,proposed
 U2,CD74HC283,Package_DIP:DIP-16_W7.62mm,proposed
 U3,SN74HC157,Package_DIP:DIP-16_W7.62mm,proposed
 U4,SN74HC157,Package_DIP:DIP-16_W7.62mm,proposed
-J1,5V IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,proposed
+J1,5V IN,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,proposed
 J2,OUTPUT,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,proposed
 SW1,SPST,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,proposed
-R1,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed
+R1,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed
 C1,100nF,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,proposed
 SW2,SPST,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,proposed
-R2,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed
+R2,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed
 C2,100nF,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,proposed
 SW3,SPST,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,proposed
-R3,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed
+R3,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed
 C3,100nF,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,proposed
 SW4,SPST,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,proposed
-R4,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed
+R4,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed
 C4,100nF,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,proposed
 C5,10uF,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,proposed
 R5,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,proposed

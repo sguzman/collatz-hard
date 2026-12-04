@@ -7,8 +7,8 @@
 | F03 | Six-bit unsigned output; no truncation or overflow for valid inputs. |
 | F04 | n=0 produces 0, the unique invalid-output sentinel. |
 | F05 | One combinational step, no clock, state, feedback or firmware. |
-| E01 | Nominal regulated external 5 V DC supply, keyed/polarity-marked interface; no mains or onboard charging. |
-| E02 | Four switch inputs, each pulled down with 10 kΩ; open=0, closed=1. |
+| E01 | Nominal regulated external 5 V DC supply, JST XH keyed, polarity-marked interface (pin 1 +5 V, pin 2 GND); no mains or onboard charging. |
+| E02 | Four switch inputs, each pulled down with 2.2 kΩ; open=0, closed=1. |
 | E03 | Six high-efficiency LEDs, each with 2.2 kΩ series resistor, plus output header with ground. |
 | E04 | 100 nF ceramic local bypass at every IC and 10 µF bulk capacitor near power entry. |
 | E05 | All unused CMOS inputs tied to defined logic levels. Unused outputs are unconnected. |
@@ -22,7 +22,7 @@ Zero-extend n to eight bits. U1 adds low nibble of n and (n<<1) with carry-in ti
 
 ## Electrical decisions
 
-Four CD74HC283/SN74HC157-family ICs (two of each) in DIP-16, using datasheet pin numbering, 5 V logic. Proposed LED current about 1.4 mA for 2 V forward drop, not a guaranteed brightness/current specification; verify selected part and output voltage/load. External supply is not included. Do not connect active external drivers to LED outputs. Final component part numbers, footprints, pin polarity, ESD/power protection and loading need review. No hot-plug or production certification claims.
+Four CD74HC283/SN74HC157-family ICs (two of each) in DIP-16, using datasheet pin numbering, 5 V logic. Proposed LED current about 1.4 mA for 2 V forward drop, not a guaranteed brightness/current specification; verify selected part and output voltage/load. External supply is not included. Do not connect active external drivers to LED outputs. Selected power connector and revised pull-downs are pending native EDA verification. See [electrical review](electrical-review.md) for loading calculations, component recommendations and remaining analog limitations. No hot-plug or production certification claims.
 
 ## References
 

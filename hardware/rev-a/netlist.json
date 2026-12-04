@@ -1,6 +1,6 @@
 {
   "revision": "CH-04 Rev A",
-  "status": "preliminary; verify footprints and power connector before release",
+  "status": "refined candidate; verify native EDA, loading and mechanical fit before digital release",
   "pin_index": "array index + 1; null = intentionally open output",
   "parts": [
     {
@@ -98,7 +98,7 @@
     {
       "ref": "J1",
       "part": "5V IN",
-      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
       "pins": [
         "VCC",
         "GND"
@@ -129,7 +129,7 @@
     },
     {
       "ref": "R1",
-      "part": "10k",
+      "part": "2.2k",
       "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
       "pins": [
         "N0",
@@ -156,7 +156,7 @@
     },
     {
       "ref": "R2",
-      "part": "10k",
+      "part": "2.2k",
       "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
       "pins": [
         "N1",
@@ -183,7 +183,7 @@
     },
     {
       "ref": "R3",
-      "part": "10k",
+      "part": "2.2k",
       "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
       "pins": [
         "N2",
@@ -210,7 +210,7 @@
     },
     {
       "ref": "R4",
-      "part": "10k",
+      "part": "2.2k",
       "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
       "pins": [
         "N3",
