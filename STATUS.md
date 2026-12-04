@@ -53,3 +53,7 @@ At 761a6d7: all four workflows green. Real KiCad board saved/reloaded, all 31 fo
 ## Clean placement and first routing experiment
 
 At f8a36bd all four workflows passed. KiCad 9 placement: 0 DRC violations, 0 footprint errors, 93 unconnected pads; DSN and SVG exported. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47379073692/artifacts/15861244304 . Added pinned checksum-verified Freerouting 2.3.0 offline CLI workflow, SES import and strict DRC assertions. Native routing attempt pending; no routed result claimed. Next inspect routing logs, refine constraints, preserve final board in repository, add mechanical/power review and schematic parity. No fabrication.
+
+## Routed baseline preservation
+
+At b11ad06 all five workflows passed. Freerouting completed all 93 connections; KiCad imported 274 track/via items and reported zero DRC violations, zero unconnected pads, zero footprint errors. Downloaded artifact 15865010182 and verified ZIP hash and DRC report locally. Recorded exact PCB/SES SHA-256 and added narrowly triggered preservation workflow to copy the original verified artifact into hardware/rev-a/baseline on main. Workflow persistence pending; not yet claimed. Added physical review checklist. Freerouting attempted analytics despite disabled GUI/API server; offline claim withdrawn, investigate telemetry setting before next reroute. Next verify baseline commit, then mechanical and power refinement plus parity checks. No manufacturing.
