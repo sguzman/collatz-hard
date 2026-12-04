@@ -2,12 +2,12 @@
 
 Scope: one CH-04 Rev A digital design; no fabrication. Baseline established 2026-12-03 (Mexico local date).
 
-- G0: requirements and preliminary 31-component design intent (canonical JSON; count in BOM), actual TI DIP pin diagrams reviewed. PASS: 16/16 pin-level states, support connection checks; ideal digital model only.
-- G1: SystemVerilog, VHDL, tests, synthesis and formal commands authored; CI configured, execution pending. Nix flake authored but lock and package resolution pending.
+- G0: requirements and preliminary 31-component design; actual TI DIP pin diagrams reviewed. PASS: 16/16 pin-level states, supporting connection checks; ideal digital model only.
+- G1: SystemVerilog, VHDL, tests, synthesis and formal commands authored; CI configured, execution pending. Nix flake authored; lock and package resolution pending.
 - G2: native Logisim and electrical simulation pending.
-- G3: KiCad native schematic and ERC pending. Footprint candidates, LED/load, connector, polarity review pending.
+- G3: generated native-format KiCad schematic candidate and custom symbol library committed. Generator emits 120 connected pin labels (including 2 virtual power flags) and 5 no-connect markers, derived from canonical JSON. This is structural generation, NOT an independent schematic verification. KiCad CLI, ERC, schematic netlist comparison, symbol appearance, pin/polarity, footprint and load review pending; CI configured.
 - G4: PCB layout, routing and DRC pending.
 - G5: exports/renders pending.
 - G6: study guide pending.
 
-Next: inspect CI run and correct any actual failures, then create a native Logisim circuit and native KiCad schematic; keep canonical pin map synchronized. Add pin-to-schematic netlist equivalence test. Lock Nix inputs using a real Nix environment. Do not call this fabrication-ready.
+Next: inspect both CI workflows at latest main SHA; fix observed failures. Implement independent exported-netlist comparator (ignore power flags), review schematic appearance and footprint candidates, then native Logisim circuit and PCB placement. Lock Nix inputs using a real Nix environment. Do not call this fabrication-ready.
