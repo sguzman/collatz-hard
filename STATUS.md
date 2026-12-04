@@ -57,3 +57,7 @@ At f8a36bd all four workflows passed. KiCad 9 placement: 0 DRC violations, 0 foo
 ## Routed baseline preservation
 
 At b11ad06 all five workflows passed. Freerouting completed all 93 connections; KiCad imported 274 track/via items and reported zero DRC violations, zero unconnected pads, zero footprint errors. Downloaded artifact 15865010182 and verified ZIP hash and DRC report locally. Recorded exact PCB/SES SHA-256 and added narrowly triggered preservation workflow to copy the original verified artifact into hardware/rev-a/baseline on main. Workflow persistence pending; not yet claimed. Added physical review checklist. Freerouting attempted analytics despite disabled GUI/API server; offline claim withdrawn, investigate telemetry setting before next reroute. Next verify baseline commit, then mechanical and power refinement plus parity checks. No manufacturing.
+
+## Mechanical refinement candidate
+
+Preservation workflow 47384064289 succeeded; main 1a49e6c contains all seven original baseline files, including native PCB (199577 bytes), SES, DSN, project, SVG and reports. Added four standard M3 non-plated mounting holes at provisional 5 mm corner offsets and functional silkscreen labels; post-SES saved board pad parity check added. Native generation and DRC remain pending; hole courtyard/label collisions may require relocation. Baseline unchanged. Next inspect CI, refine clearance and power/ground. No fabrication.

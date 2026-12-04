@@ -53,6 +53,35 @@ for a,b in zip(corners,corners[1:]+corners[:1]):
     edge.SetLayer(pcb.Edge_Cuts)
     edge.SetWidth(pcb.FromMM(0.05))
     board.Add(edge)
+# Mechanical holes use standard non-plated M3 clearance footprints.
+for i,(x,y) in enumerate(layout["mounting_holes"],1):
+    fp = pcb.FootprintLoad(str(root / "MountingHole.pretty"), "MountingHole_3.2mm_M3")
+    assert fp is not None
+    fp.SetFPID(pcb.LIB_ID("MountingHole","MountingHole_3.2mm_M3"))
+    fp.SetReference(f"H{i}")
+    fp.SetValue("M3")
+    fp.SetPosition(point(x,y))
+    fp.Reference().SetVisible(False)
+    board.Add(fp)
+
+def label(s,x,y,size=1.2):
+    item = pcb.PCB_TEXT(board)
+    item.SetText(s)
+    item.SetPosition(point(x,y))
+    item.SetLayer(pcb.F_SilkS)
+    item.SetTextSize(point(size,size))
+    item.SetTextThickness(pcb.FromMM(0.18))
+    board.Add(item)
+
+label("CH-04  REV A",150,52.5)
+for i in range(4):
+    x,y,_ = layout["placements"][f"SW{i+1}"]
+    label(f"N{i} / {2**i}",x+3.81,y+4.6,1)
+for i in range(6):
+    x,y,_ = layout["placements"][f"D{i+1}"]
+    label(f"Y{i} / {2**i}",x+1.27,y-4.0,1)
+label("+5V",108,72,1)
+label("GND",108,80.5,1)
 out = here / "collatz-hard.kicad_pcb"
 pcb.SaveBoard(str(out),board)
 # Export a Specctra DSN for the next routing stage. No traces added yet.
@@ -62,9 +91,12 @@ check = pcb.LoadBoard(str(out))
 expected = {p["ref"]:p["pins"] for p in source["parts"]}
 for fp in check.GetFootprints():
     ref = fp.GetReference()
+    if ref in {f"H{i}" for i in range(1,5)}:
+        assert all(not pad.GetNetname() for pad in fp.Pads())
+        continue
     for pad in fp.Pads():
         n = expected[ref][int(pad.GetNumber())-1]
         assert pad.GetNetname() == (n or ""), (ref,pad.GetNumber(),pad.GetNetname(),n)
     del expected[ref]
 assert not expected
-print("PASS: 31 footprints loaded; saved board pad nets match source. UNROUTED.")
+print("PASS: 31 electrical footprints loaded; four mechanical holes added; saved electrical pad nets match source. UNROUTED.")
