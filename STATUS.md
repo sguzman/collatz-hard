@@ -37,3 +37,7 @@ G2: authored native Logisim Evolution CH04.circ with 49 elementary gates, named 
 ## Native Logisim CI audit
 
 At acda4f3, GitHub reported success for all three workflows, but Logisim logs actually contained a CLI error: `--tty requires at least one ...`. The old `-testvector` option was interpreted incorrectly and returned zero. Native testing has NOT passed. Changed to documented `--test-vector` and added strict positive 16-pass/0-fail output assertion, timeout, and artifact logging. Summary format may need adjustment based on actual output. G2 remains open. HDL and schematic workflows remain green. https://github.com/sguzman/collatz-hard/actions/runs/47365026148
+
+## Native simulation evidence
+
+At b69980c Logisim Evolution 3.9.0 actually ran all 16 vectors: `Passed: 16, Failed: 0`. The wrapper failed because its broad error search matched the AT-SPI accessibility warning, not a circuit failure. Narrowed detection to actual simulator diagnostics and require the exact positive summary. CI wrapper rerun pending. Native G2 functional acceptance met, visual review pending. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47367180751/artifacts/15857291598 . Next: physical footprint inventory and placement generation; no routing or fabrication yet.

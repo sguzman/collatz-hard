@@ -18,8 +18,8 @@ jobs:
           set -o pipefail
           mkdir -p build/logisim
           timeout 90s xvfb-run -a java -jar /tmp/logisim.jar --test-vector CH04 logic/test-vector.txt logic/CH04.circ 2>&1 | tee build/logisim/test.log
-          if grep -Ei 'ERROR|exception|failed to|[1-9][0-9]* failed' build/logisim/test.log; then exit 1; fi
-          grep -Ei '16[[:space:]]+passed.*0[[:space:]]+failed|passed:[[:space:]]*16.*failed:[[:space:]]*0' build/logisim/test.log
+          if grep -Ei '^\[.*\][[:space:]]+ERROR|^Exception|^Error:|^Failed to|^Passed:.*Failed:[[:space:]]*[1-9]' build/logisim/test.log; then exit 1; fi
+          grep -Ex 'Passed: 16, Failed: 0[[:space:]]*' build/logisim/test.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
