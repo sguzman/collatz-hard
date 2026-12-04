@@ -133,3 +133,7 @@ At 9110af2 all six latest workflows passed including site build 47433529885. Add
 ## Website W4 first geometry conversion attempt
 
 At 6f60753 all six CI workflows passed, including exhaustive site logic. Added FreeCAD STEP tessellation macro with bounding-box and geometry checks, dependency-free canvas orbit viewer with mouse/keyboard-operable buttons and native-render/STEP fallback. CI conversion first attempt pending; geometry rendering/performance not yet verified. Monochrome mesh, not color/texture replica. No hardware changes. Next inspect actual conversion logs, bounded retry if needed, browser QA and deployment.
+
+## Website W4 bounded conversion retry
+
+First attempt at b1f4698 failed only because Ubuntu 24.04 runner has no freecad apt candidate (run 47440621712). All sixteen logic states, 29 hashes and link checks passed; five hardware workflows passed. Replaced GUI FreeCAD macro with headless OCCT STEP reader/tessellator through pinned cadquery-ocp in isolated CI venv, no runtime dependencies or npm. Validates STEP transfer, native bounds, mesh indices and finite coordinates. Second and final bounded conversion attempt pending; if unsuccessful, retain static native renders and STEP download and disclose missing interactive geometry. Hardware unchanged.

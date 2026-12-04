@@ -17,12 +17,11 @@ jobs:
       - run: node site/build.mjs
       - name: Convert frozen STEP to browser geometry
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends freecad xvfb xauth
+          python3 -m venv /tmp/ch04-cad
+          /tmp/ch04-cad/bin/pip install 'cadquery-ocp==7.8.1.1.post1'
           export CH04_STEP="$PWD/build/site/assets/mechanical/CH04.step"
           export CH04_MESH="$PWD/build/site/mesh.json"
-          cp site/export-mesh.py /tmp/ch04-export.FCMacro
-          timeout 90s xvfb-run -a freecad /tmp/ch04-export.FCMacro || test -s "$CH04_MESH"
+          timeout 90s /tmp/ch04-cad/bin/python site/export-mesh.py
           test -s "$CH04_MESH"
       - uses: actions/upload-artifact@v4
         with:
