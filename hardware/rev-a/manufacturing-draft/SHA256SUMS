@@ -1,0 +1,15 @@
+4aeab51cc61c88e2d1f76845c6e8099294433674d6e845d257d75bacd36aac7c  ./CH04.kicad_pcb
+b6b360185a5a09d3b45504c26deed39bbd09156c438a2958ca86bcb608399203  ./README.txt
+d1383fda21ae7d81811dde243bad6c965cf40c60ffca7f1ddd371d8e5d0a0a91  ./drc.rpt
+1235ceced6d671d9aeb86ccbea5041eee3faf323789a21b31cf13fede8ab6980  ./drill/collatz-hard.drl
+b44ec4d52875f8f46b8fbb127ee820a0e140eee7bae99b8b360743ea5383c42b  ./gerber/collatz-hard-B_Cu.gbl
+ebbea625e81d4dd465802f8b805d7b9a4d81cfce4a59f1675409d76d7904ca13  ./gerber/collatz-hard-B_Mask.gbs
+6b2f210cd87b135dfab833171a668b1d6f0f361da57e46d673bd0d486f0493e9  ./gerber/collatz-hard-B_Silkscreen.gbo
+36375ec10d594da1cdaf7f1e9cec538a031db6ad4133236e3ea96a7f6d37caee  ./gerber/collatz-hard-Edge_Cuts.gm1
+013ddf986d2ce3bed0266073f55e70ab0c6af5ad592bc69be47d0cbbdb8522fd  ./gerber/collatz-hard-F_Cu.gtl
+3291775343187aab71ca96c9230185856f44b23879790e9a47c9938a3e89da20  ./gerber/collatz-hard-F_Mask.gts
+7fef7ee92aad303d6c67d8392d9959acd96e0f361c9193ad5dfda4cc554cf5e1  ./gerber/collatz-hard-F_Silkscreen.gto
+f92cf6cb78735eedc53173ecde8d7465b4445cba1a11c25775ef20aff2f03417  ./gerber/collatz-hard-job.gbrjob
+d24a2c9e6a3d71cf979fbd8e15ebc8a48095a34c8cc33b855e51f870b2c92ce5  ./mechanical/CH04.step
+657f4e10511853db9592d078f48648731f0be0e52eaa4098f3ec59ba53e4c537  ./views/bottom.svg
+7b47bfb18638e10349c68a84c0a2c2d29a20ae5e49f58af9e260dc20535ee6f6  ./views/top.svg
