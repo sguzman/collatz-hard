@@ -125,3 +125,7 @@ Owner accepted visual presentation on 2026-12-04 and explicitly noted lack of el
 ## Website W1 implementation
 
 Owner narrowed website to a simple hardware asset viewer. Added responsive static gallery with native schematic PDF, four board views, actual artifact links, no external runtime dependencies; Node build verifies all 29 hashes and stages 30 frozen files, checks local HTML references. Added path-scoped site CI. W1 implementation committed, CI pending. Next verify build, add compact demonstrator and bounded genuine geometry viewer; no full lessons. Pages configuration still unverified. Hardware untouched.
+
+## Website W2 compact demonstration
+
+At 9110af2 all six latest workflows passed including site build 47433529885. Added four keyboard-operable bit switches, six LED indicators, decimal output, two-adder intermediate sums/carry and mux selection, explicit invalid zero, stable-state disclaimer. Shared pure logic module has exhaustive 16-row CSV tests wired into site CI; new run pending. Next compact genuine geometry viewer and basic browser/deployment checks. No hardware changes.
