@@ -65,3 +65,7 @@ Preservation workflow 47384064289 succeeded; main 1a49e6c contains all seven ori
 ## Mechanical DRC iteration 1
 
 At 07ad49d, native generation passed with 31 electrical parts + four mechanical holes; routed board independently matched all 123 electrical pads; imported 274 track/via items, zero unconnected pads and zero footprint errors. Both placement and routed DRC failed with the same 11 issues: H4/J2 courtyard overlap, J2 silkscreen near hole mask and nine text/reference overlaps. Moved J2 4 mm upward, moved power labels to the side, reduced/moved switch labels and moved output labels away from references. No exemptions. New geometry and rerouting pending CI. Baseline unchanged. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47384442856 .
+
+## Mechanical DRC iteration 2
+
+At e0c4901, 10 of 11 DRC issues resolved. Only H4/J2 courtyard overlap remained; routed electrical parity 123/123, 272 track/via items, zero unconnected pads, zero footprint errors. Moved J2 from (192,96) to (195,89) mm: last pin now y=104.24 rather than 111.24, giving substantially more clearance to H4 at (195,115). No rule exemptions. Revalidation pending. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47391191972 .
