@@ -89,3 +89,7 @@ Preserve workflow 47397489797 passed; main 329ddaa contains all 16 files. Latest
 ## Native render and drill audit passed
 
 At af05544 all six workflows passed. Run 47408552798 independently matched every drill coordinate, diameter and plating class: 127 PTH and 4 NPTH. Native KiCad top, bottom and oblique PNG rendering completed. Artifact: https://github.com/sguzman/collatz-hard/actions/runs/47408552798/artifacts/15881975759 . Added preservation workflow with PNG dimensions and positive drill-audit checks. Permanent render persistence pending; visual QA not yet performed. Next finish bounded electrical component/power/connector assessment and educational closeout; no fabrication.
+
+## Actual render inspection and preservation correction
+
+At 0c13d37 five engineering workflows passed; preservation failed solely on PNG dimensions. Downloaded original render artifact 15881975759 and decoded all three PNGs: actual 1568x1176 (requested 1600x1200). Updated preservation check to exact observed dimensions. Visually inspected oblique image: four DIP ICs, switches, six LEDs, resistors, capacitors, connectors and mounting holes present. Input bit labels appear obscured by switch bodies/adjacent resistors; review top view before finalizing label placement. No photorealistic or physical fit claim. Original images unchanged. Persistence rerun pending. Next finish power/connector review and educational closeout.

@@ -27,7 +27,7 @@ jobs:
           for p in pathlib.Path('hardware/rev-a/renders').glob('*.png'):
               data=p.read_bytes()
               assert data[:8]==b'\x89PNG\r\n\x1a\n'
-              assert struct.unpack('>II',data[16:24])==(1600,1200)
+              assert struct.unpack('>II',data[16:24])==(1568,1176)
           PY
           git add hardware/rev-a/renders
           if git diff --cached --quiet; then exit 0; fi
