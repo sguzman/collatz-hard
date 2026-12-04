@@ -137,3 +137,7 @@ At 6f60753 all six CI workflows passed, including exhaustive site logic. Added F
 ## Website W4 bounded conversion retry
 
 First attempt at b1f4698 failed only because Ubuntu 24.04 runner has no freecad apt candidate (run 47440621712). All sixteen logic states, 29 hashes and link checks passed; five hardware workflows passed. Replaced GUI FreeCAD macro with headless OCCT STEP reader/tessellator through pinned cadquery-ocp in isolated CI venv, no runtime dependencies or npm. Validates STEP transfer, native bounds, mesh indices and finite coordinates. Second and final bounded conversion attempt pending; if unsuccessful, retain static native renders and STEP download and disclose missing interactive geometry. Hardware unchanged.
+
+## Website W4 conversion passed; W6 smoke initiated
+
+At 4168af5 all six workflows passed; site run 47444356298 converted genuine frozen STEP to 54,902 vertices, 62,056 triangles, bounds 100 x 70 x 11.94 mm. Artifact 15897978774. Added CI-only Playwright Chromium smoke for all 16 keyboard-controlled input states/LEDs, actual nonempty canvas rotation/reset, responsive width, no JS exceptions or external requests, desktop/mobile screenshot evidence. Added 3D nav link. Browser smoke and performance remain pending. Next verify smoke and configure Pages deploy; no hardware changes.

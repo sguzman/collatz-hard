@@ -23,6 +23,17 @@ jobs:
           export CH04_MESH="$PWD/build/site/mesh.json"
           timeout 90s /tmp/ch04-cad/bin/python site/export-mesh.py
           test -s "$CH04_MESH"
+      - name: Browser smoke
+        run: |
+          python3 -m venv /tmp/ch04-browser
+          /tmp/ch04-browser/bin/pip install playwright==1.56.0
+          /tmp/ch04-browser/bin/playwright install --with-deps chromium
+          /tmp/ch04-browser/bin/python site/browser-test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-review
+          path: build/site-*.png
       - uses: actions/upload-artifact@v4
         with:
           name: hardware-gallery
