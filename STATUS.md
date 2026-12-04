@@ -85,3 +85,7 @@ At a9541d0 export run 47396750883 succeeded: independent strict DRC zero violati
 ## Permanent manufacturing draft and render review
 
 Preserve workflow 47397489797 passed; main 329ddaa contains all 16 files. Latest six workflows green. Inspected exact Excellon header and coordinates: mixed plating explicitly declared, four NPTH 3.2 mm holes at mounting positions; tool counts {"T1":4,"T2":102,"T3":12,"T4":9,"T5":4}. Added independent native board/drill comparison of coordinate, diameter and plating, and actual KiCad top/bottom/oblique render workflow. Native audit and render commands await CI; no visual inspection yet. Next inspect render output and address component/power review and separate plating exports if needed. No fabrication.
+
+## Native render and drill audit passed
+
+At af05544 all six workflows passed. Run 47408552798 independently matched every drill coordinate, diameter and plating class: 127 PTH and 4 NPTH. Native KiCad top, bottom and oblique PNG rendering completed. Artifact: https://github.com/sguzman/collatz-hard/actions/runs/47408552798/artifacts/15881975759 . Added preservation workflow with PNG dimensions and positive drill-audit checks. Permanent render persistence pending; visual QA not yet performed. Next finish bounded electrical component/power/connector assessment and educational closeout; no fabrication.
