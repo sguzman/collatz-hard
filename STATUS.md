@@ -105,3 +105,7 @@ At 0e525e0 digital logic and Logisim passed. Routing 47419042016 connected 93/93
 ## Refined Rev A engineering checks passed
 
 At 8ebb079 all five engineering workflows passed. Routing run 47419978575 verified 123 physical electrical pads, 250 tracks/vias and saved/reloaded GND fill with zero DRC, unconnected and footprint errors. Schematic run 47419978746 independently verified 123 pins and zero ERC violations. Added exact-source export workflow pinned to these runs and source commit; split drill files, independent combined drill audit, assembly PDF, schematic PDF/XML/ERC, source BOM/netlist/placement, STEP, SVG and three native PNGs, manifest. Export pending. Separate split drill coordinate audit and visual QA still needed. Old draft unchanged. No fabrication.
+
+## Refined digital package generated
+
+At c44319d all six workflows passed. Export run 47421210750 verified zero DRC/unconnected/footprint errors, separate PTH and NPTH files and combined drill audit 127 PTH/4 NPTH, 31 component references logged and 27,076 STEP entities, schematic/assembly PDFs, SVGs and native PNGs; 29 checksum entries passed, 30 files uploaded. Artifact 15888650723. Added preservation workflow and verification ledger, updated README to clarify actual CI evidence and historical packages. Pending: permanent bot commit, independent split drill comparison, refined visual QA, final documentation closeout. No fabrication. Nix shell/lock remains unverified.

@@ -1,0 +1,36 @@
+name: Preserve refined digital release
+on:
+  push:
+    paths: ['.github/workflows/preserve-refined.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: refined-rev-a
+          run-id: 47421210750
+          github-token: ${{ github.token }}
+          path: build/refined
+      - run: |
+          (cd build/refined && sha256sum -c SHA256SUMS)
+          test "$(find build/refined -type f | wc -l)" -eq 30
+          grep -Fx 'PASS: every drill coordinate, diameter and plating class matches board' build/refined/drill-audit.txt
+          for line in '** Found 0 DRC violations **' '** Found 0 unconnected pads **' '** Found 0 Footprint errors **'; do
+            grep -Fx "$line" build/refined/drc.rpt
+          done
+          mkdir -p hardware/rev-a/refined-release
+          cp -a build/refined/. hardware/rev-a/refined-release/
+          (cd hardware/rev-a/refined-release && sha256sum -c SHA256SUMS)
+          git add hardware/rev-a/refined-release
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve exact verified refined Rev A digital package'
+          git push origin HEAD:main

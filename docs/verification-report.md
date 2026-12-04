@@ -1,0 +1,32 @@
+# CH-04 refined Rev A — verification ledger
+
+Digital study only; not released for fabrication. Design source pinned to 8ebb0791ea662fe27c707ef738fb58cde280b9e7. Prior baseline and manufacturing-draft are historical, not the refined design.
+
+| Evidence | Result | Reproduction or source |
+|---|---|---|
+| Stable pin-level model | 16/16 | node verification/pin-test.mjs |
+| HDL and synthesis | CI passed | https://github.com/sguzman/collatz-hard/actions/runs/47419978744 |
+| Native Logisim | CI passed | https://github.com/sguzman/collatz-hard/actions/runs/47420005311 |
+| Native schematic | 123 physical pins matched; zero ERC violations | https://github.com/sguzman/collatz-hard/actions/runs/47419978746 |
+| PCB | 123 physical pads matched, 250 tracks/vias, zero DRC violations, unconnected pads and footprint errors after ground fill | https://github.com/sguzman/collatz-hard/actions/runs/47419978575 |
+| Export | 30 files; 29 manifest checks passed; independent repeat DRC clean | https://github.com/sguzman/collatz-hard/actions/runs/47421210750 |
+| Combined drill geometry | 127 plated and 4 nonplated holes matched | same export run |
+| Split drill files | both generated and plating header checked | same export run; independent comparison of split coordinates pending |
+| STEP | 31 component references logged; 27,076 STEP entities | same export run; visual completeness not yet checked |
+| Visual review | refined PNGs and PDFs generated | pending consolidated inspection |
+| Permanent preservation | workflow authored | pending verification of bot commit |
+
+## What this proves and what it does not
+
+The stable logic model and HDL agree with the specified Collatz function. Native KiCad checks establish consistency of named electrical connections and geometric rule compliance. The power and timing estimates in electrical-review.md are analytical only. No physical prototype, measured timing, emissions, temperature, switch bounce, supplier fit, reverse polarity protection, or manufacturing qualification. Output settling is required; no automatic iteration. Nix lock and local dev shell verification are not established by Ubuntu CI. Router attempted network telemetry; offline operation not established.
+
+## Study sequence
+
+1. Use verification/truth-table.csv and docs/logic-walkthrough.md to follow n=7 and n=14.
+2. Open logic/CH04.circ in Logisim Evolution; test every input and compare binary LED weights.
+3. Open the refined schematic PDF; follow N0, carry C4, and output Y0 by matching net labels.
+4. Inspect native PCB, front/back SVG and assembly PDF; identify J1 pin 1, the four input switches and six LEDs.
+5. Open STEP in a CAD viewer; inspect component height, mounting holes and connector.
+6. Inspect both drill files and seven Gerber layers in Gerber Viewer. Run sha256sum -c SHA256SUMS in the extracted package. Do not submit these files for fabrication.
+
+Current package download: https://github.com/sguzman/collatz-hard/actions/runs/47421210750/artifacts/15888650723

@@ -22,4 +22,8 @@ make test
 make synth
 ```
 
-Nix lock and external simulator checks are pending; make pin-test uses standalone Node.js with no dependencies or npm. See STATUS.md for evidence and unfinished work. Do not manufacture from the preliminary design.
+External simulator and native KiCad checks pass in GitHub Actions; Nix lock and local dev shell verification remain pending. make pin-test uses standalone Node.js with no dependencies or npm. See [verification ledger](docs/verification-report.md) and STATUS.md for evidence and limitations. Do not manufacture this educational design.
+
+## Refined digital package
+
+[Download verified 30-file package](https://github.com/sguzman/collatz-hard/actions/runs/47421210750/artifacts/15888650723) — native PCB, schematic PDF, assembly drawing, Gerbers, separate drill files, STEP and three 3D renders. [Electrical engineering review](docs/electrical-review.md). Earlier manufacturing-draft and renders directories are preserved historical artifacts, not the refined board. Permanent preservation of refined package is pending.
