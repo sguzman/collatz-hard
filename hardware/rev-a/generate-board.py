@@ -55,6 +55,9 @@ for a,b in zip(corners,corners[1:]+corners[:1]):
     board.Add(edge)
 out = here / "collatz-hard.kicad_pcb"
 pcb.SaveBoard(str(out),board)
+# Export a Specctra DSN for the next routing stage. No traces added yet.
+if not pcb.ExportSpecctraDSN(board, str(here / 'collatz-hard.dsn')):
+    raise RuntimeError('DSN export failed')
 check = pcb.LoadBoard(str(out))
 expected = {p["ref"]:p["pins"] for p in source["parts"]}
 for fp in check.GetFootprints():

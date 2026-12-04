@@ -10,10 +10,14 @@ jobs:
       - run: sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases && sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad kicad-footprints
       - run: |
           mkdir -p build/placement
+          mkdir -p ~/.config/kicad/9.0
+          cp /usr/share/kicad/template/fp-lib-table ~/.config/kicad/9.0/fp-lib-table
           /usr/bin/python3 hardware/rev-a/generate-board.py
-          cp hardware/rev-a/collatz-hard.kicad_pcb build/placement/
+          cp hardware/rev-a/collatz-hard.kicad_pcb hardware/rev-a/collatz-hard.dsn build/placement/
           kicad-cli pcb drc -o build/placement/drc.rpt hardware/rev-a/collatz-hard.kicad_pcb
           cat build/placement/drc.rpt
+          grep -E '^\*\* Found 0 DRC violations' build/placement/drc.rpt
+          kicad-cli pcb export svg --layers F.Cu,F.Silkscreen,Edge.Cuts -o build/placement/top.svg hardware/rev-a/collatz-hard.kicad_pcb
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -45,3 +45,7 @@ At b69980c Logisim Evolution 3.9.0 actually ran all 16 vectors: `Passed: 16, Fai
 ## PCB placement kickoff
 
 At d97586e all three workflows succeeded, including strict native Logisim test wrapper (run 47367901639). G2 functional tests complete; GUI review pending. G4: added 31-component provisional placement coordinates, 100x70 mm outline, native pcbnew generator with actual library footprint lookup, pad-number and saved-board connectivity checks, and diagnostic DRC workflow. Native board generation/footprint resolution pending CI. No routed board yet. Next inspect placement CI, correct footprint errors, review geometry and implement routing. Python is restricted to KiCad's native API glue.
+
+## First native placement evidence
+
+At 761a6d7: all four workflows green. Real KiCad board saved/reloaded, all 31 footprints and pad nets verified. Diagnostic DRC: 35 violations (31 footprint library registration warnings and four switch reference silkscreen edge warnings), 93 missing connections as expected for unrouted board, zero footprint errors. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47369533365/artifacts/15859182610 . Moved switches 3 mm inward, initialized footprint table, added positive zero non-connectivity DRC violation assertion and DSN routing export plus top SVG. These changes are not yet verified. Next: use DSN with routing engine, import SES, require strict final DRC and parity; mounting holes/power connector/part review still pending. No manufacturing.
