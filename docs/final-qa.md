@@ -10,3 +10,7 @@ Automated acceptance and assistant visual inspection completed at source/evidenc
 Optional local exploration (not an acceptance blocker): open native Logisim, KiCad or STEP; Nix shell/lock not verified. Do not purchase parts or submit fabrication data. Do not imply actual electrical performance, mechanical fit or certification.
 
 If accepted, record human approval and close hardware gate. Website is the next separate presentation phase, not an excuse to add more board revisions. If rejected, record specific requested corrections and bound remediation.
+
+## Acceptance record — 2026-12-04
+
+Owner reviewed visual presentation and indicated that it looks like a board; owner explicitly stated that circuit expertise was not available for technical QA. Accepted as visual/educational acceptance, not an electrical engineering certification. Owner subsequently authorized website phase. Automated native checks and assistant visual inspection remain the technical evidence. No fabrication authorization.

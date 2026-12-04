@@ -11,3 +11,7 @@
 | G6 study materials | tutorial, annotated images, signal walkthrough, glossary, verification report | reproducible commands, honest evidence ledger and final limitations |
 
 Work in this repository on main; preserve existing license, if any. No additional board revisions, FPGA implementation or ASIC work until CH-04 is complete and separately authorized. HDL synthesis illustrates gates; it does not automatically produce the discrete IC board.
+
+## Hardware closeout
+
+G0–G6 closed for the approved digital educational scope on 2026-12-04 after owner visual acceptance and automated audit. Immutable refined release: 54739e65d0cff3e5ceea74e020210ca61d82f1b5. No additional hardware revision authorized. Follow [website roadmap](website-roadmap.md) for the separate presentation campaign.

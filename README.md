@@ -32,4 +32,8 @@ External simulator and native KiCad checks pass in GitHub Actions; Nix lock and 
 
 ## Final digital QA
 
-All automated engineering and artifact checks passed. See [final review checklist](docs/final-qa.md) and [verification report](docs/verification-report.md). Human acceptance remains pending; the design is not qualified for physical manufacture.
+All automated engineering and artifact checks passed. See [final review checklist](docs/final-qa.md) and [verification report](docs/verification-report.md). Owner accepted the digital milestone; the design is not qualified for physical manufacture.
+
+## Website
+
+Educational presentation phase authorized. See [website roadmap](docs/website-roadmap.md). Hardware artifacts remain frozen.
