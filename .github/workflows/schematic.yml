@@ -16,6 +16,7 @@ jobs:
           kicad-cli version
           mkdir -p ~/.config/kicad/9.0
           cp /usr/share/kicad/template/fp-lib-table ~/.config/kicad/9.0/fp-lib-table
+          printf '(sym_lib_table (version 7) (lib (name "CH") (type "KiCad") (uri "%s/hardware/rev-a/CH.kicad_sym") (options "") (descr "CH-04")))\n' "$PWD" > ~/.config/kicad/9.0/sym-lib-table
           kicad-cli sch export netlist --format kicadxml -o build/eda/collatz.xml hardware/rev-a/collatz-hard.kicad_sch
           kicad-cli sch export pdf -o build/eda/collatz.pdf hardware/rev-a/collatz-hard.kicad_sch
           node verification/schematic-netlist.mjs build/eda/collatz.xml

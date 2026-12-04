@@ -19,3 +19,9 @@ At 92567cf: pin model PASS 16/16; Icarus PASS 16/16 and 256/256; GHDL failed bec
 ## Second CI results
 
 At d9fc268: Digital logic workflow PASS (Icarus, GHDL, lint, SAT, synthesis). KiCad 9.0.9 loaded schematic, exported netlist and PDF; ERC found 33 violations. Log reports missing configured footprint library table; individual violations not yet inspected. Added default table initialization, independent XML netlist comparison, and full ERC report in CI log even on failure. No ERC exemptions. Next: inspect comparator and ERC results, resolve actual violations. Artifact: https://github.com/sguzman/collatz-hard/actions/runs/47264675413/artifacts/15808431691 . Logic: https://github.com/sguzman/collatz-hard/actions/runs/47264675345 .
+
+## Third CI results
+
+At 7896588: digital workflow PASS again. KiCad XML independently matched all 123 physical pins, including intentional no-connects. ERC reported 0 errors and 33 warnings, all lib_symbol_issues (CH library absent from configuration). Added project file and explicit global CI registration with absolute library path; zero-warning ERC still pending. No rule waivers. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47355102346 .
+
+Future direction requested by owner: a public project website showcasing verified schematics, interactive logic, PCB renders, documentation and downloads. Park until current hardware gates complete; no site deployment authorized yet.
