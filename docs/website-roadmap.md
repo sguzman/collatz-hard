@@ -30,3 +30,7 @@ Hardware G0–G6 are closed for the digital scope. No physical safety or electri
 ## Owner scope refinement — 2026-12-04
 
 Keep website small: hardware asset gallery and visualization, not a full educational course. W5 becomes concise artifact index and brief component explanations only. W2 compact switch/LED demo; W3 actual schematic and layer views; W4 bounded actual geometry viewer with STEP download and static fallback; W6/W7 basic functional checks and deploy. W1 implemented initial responsive shell and immutable-asset build, CI pending. No additional lessons or features.
+
+## Verification and deployment checkpoint
+
+W1–W5 implemented; W6 automated Chromium smoke passed in 47445257212. Screenshot inspection and final human review outstanding. W7 deployment workflow consumes the exact tested artifact, not a rebuilt approximation. Deployment requires Pages enabled with GitHub Actions source; actual public HTTP check pending. After launch and review, stop.

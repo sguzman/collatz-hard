@@ -1,0 +1,49 @@
+name: Deploy verified hardware gallery
+on:
+  push:
+    paths: ['.github/workflows/deploy-site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hardware-gallery
+          run-id: 47445257212
+          github-token: ${{ github.token }}
+          path: public
+      - run: |
+          test -s public/index.html
+          test -s public/mesh.json
+          (cd public/assets && sha256sum -c SHA256SUMS)
+          touch public/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verify public website
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors "${URL%/}/" -o /tmp/site.html
+          grep -F 'Collatz Hard' /tmp/site.html
+          curl --fail --silent --show-error "${URL%/}/mesh.json" -o /tmp/mesh.json
+          python3 -c 'import json; m=json.load(open("/tmp/mesh.json")); assert len(m["vertices"])==54902 and len(m["faces"])==62056'
+          curl --fail --silent --show-error "${URL%/}/assets/views/top.png" -o /tmp/top.png
+          test -s /tmp/top.png
+          echo "PASS: public HTML, actual STEP mesh and board image"

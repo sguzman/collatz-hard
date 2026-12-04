@@ -141,3 +141,7 @@ First attempt at b1f4698 failed only because Ubuntu 24.04 runner has no freecad 
 ## Website W4 conversion passed; W6 smoke initiated
 
 At 4168af5 all six workflows passed; site run 47444356298 converted genuine frozen STEP to 54,902 vertices, 62,056 triangles, bounds 100 x 70 x 11.94 mm. Artifact 15897978774. Added CI-only Playwright Chromium smoke for all 16 keyboard-controlled input states/LEDs, actual nonempty canvas rotation/reset, responsive width, no JS exceptions or external requests, desktop/mobile screenshot evidence. Added 3D nav link. Browser smoke and performance remain pending. Next verify smoke and configure Pages deploy; no hardware changes.
+
+## Website W6 passed; deployment initiated
+
+At fcf20f0 all six workflows passed. Website run 47445257212 verified 16 truth-table states and browser keyboard/LED behavior, actual STEP mesh rotation/reset, responsive width, no JS exceptions or external requests. Two artifacts produced (browser-review and hardware-gallery). Added Pages deployment workflow pinned to exact browser-tested artifact from run 47445257212, verifies all source checksums again and checks deployed public HTML/mesh/image after publish. Pages configuration unknown; owner may need to select GitHub Actions as source. No claim of live deployment yet. Visual screenshots not yet inspected. No hardware modifications.
