@@ -1,0 +1,37 @@
+name: Refined Rev A digital release package
+on:
+  push:
+    paths: ['.github/workflows/refined-package.yml','hardware/rev-a/export-refined.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8ebb0791ea662fe27c707ef738fb58cde280b9e7
+      - uses: actions/download-artifact@v4
+        with:
+          name: routing-candidate
+          run-id: 47419978575
+          github-token: ${{ github.token }}
+          path: build/verified
+      - uses: actions/download-artifact@v4
+        with:
+          name: schematic-evidence
+          run-id: 47419978746
+          github-token: ${{ github.token }}
+          path: build/schematic
+      - uses: actions/checkout@v4
+        with:
+          path: export-tools
+      - run: sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases && sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-packages3d
+      - run: bash export-tools/hardware/rev-a/export-refined.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refined-rev-a
+          path: build/refined/
