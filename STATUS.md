@@ -149,3 +149,7 @@ At fcf20f0 all six workflows passed. Website run 47445257212 verified 16 truth-t
 ## Website W7 deployed — final owner review
 
 Owner enabled Pages GitHub Actions source after first attempt failed at configure-pages. Retried deployment 47447323808, attempt 2, completed successfully at 23:34 UTC on 2026-12-04. Deployment workflow verified public HTML, exact mesh counts (54,902 vertices, 62,056 faces) and top PNG over HTTP at https://sguzman.github.io/collatz-hard/. All 29 frozen source hashes passed before deployment. Browser verification evidence at 47445257212. No new hardware work. All automated website acceptance complete; owner visual review remains. Screenshot visual review and Firefox performance not independently verified. Stop after acceptance; no unsolicited additions. Deployment workflow pinned to tested artifact; for future maintenance rebuild and update artifact run ID before dispatch (artifact retention applies).
+
+## Owner website QA: targeted 3D remediation
+
+Owner liked site overall but rejected slow monochrome 3D view. Replacing CPU per-triangle sort/draw with one static WebGL2 vertex buffer, depth test, shader lighting and coalesced animation frames. Attempt native STEP material extraction via XCAF, require four distinct source colors, retain unchanged actual CAD geometry. Browser test adapted to WebGL and screenshot. CI pending; do not redeploy until verified. No other website or hardware expansion. Actual GPU performance on owner's Firefox not yet verified.

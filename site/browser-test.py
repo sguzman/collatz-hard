@@ -12,7 +12,7 @@ try:
         except OSError:
             time.sleep(.1)
     with sync_playwright() as p:
-        browser=p.chromium.launch(headless=True)
+        browser=p.chromium.launch(headless=True,args=['--enable-unsafe-swiftshader'])
         page=browser.new_page(viewport={"width":1280,"height":900})
         errors=[]
         external=[]
@@ -34,10 +34,11 @@ try:
         canvas=page.locator("#mesh-view")
         before=canvas.evaluate("(c)=>c.toDataURL()")
         page.locator('[data-orbit="right"]').click()
-        assert canvas.evaluate("(c)=>c.toDataURL()")!=before
+        page.wait_for_function("(before)=>document.querySelector('#mesh-view').toDataURL()!==before",arg=before)
         page.locator('[data-orbit="reset"]').click()
-        assert canvas.evaluate("(c)=>c.toDataURL()")==before
-        assert canvas.evaluate("(c)=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)")
+        page.wait_for_function("(before)=>document.querySelector('#mesh-view').toDataURL()===before",arg=before)
+        assert canvas.evaluate("""(c)=>{const gl=c.getContext('webgl2'),p=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,p);const colors=new Set();for(let i=0;i<p.length;i+=16)colors.add(p.slice(i,i+3).join(','));return colors.size>20;}""")
+        canvas.screenshot(path="build/site-model.png")
         page.screenshot(path="build/site-desktop.png",full_page=True)
         page.set_viewport_size({"width":390,"height":844})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
