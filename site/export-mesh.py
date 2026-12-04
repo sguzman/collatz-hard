@@ -12,7 +12,7 @@ from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.BRep import BRep_Tool
 from OCP.TopExp import TopExp_Explorer
-from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
+from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED, TopAbs_FORWARD as TopAbs_FACE_FORWARD
 from OCP.TopoDS import TopoDS
 from OCP.TopLoc import TopLoc_Location
 doc = TDocStd_Document(TCollection_ExtendedString("CH04"))
@@ -39,7 +39,7 @@ def collect(label,inherited=None):
     color=Quantity_Color()
     own=inherited
     for kind in (XCAFDoc_ColorSurf,XCAFDoc_ColorGen):
-        if color_tool.GetColor(label,kind,color):
+        if color_tool.GetColor_s(label,kind,color):
             own=[round(color.Red(),5),round(color.Green(),5),round(color.Blue(),5)]
             break
     children=TDF_LabelSequence()
@@ -54,7 +54,7 @@ def collect(label,inherited=None):
         ex=TopExp_Explorer(s,TopAbs_FACE)
         while ex.More():
             f=TopoDS.Face_s(ex.Current())
-            face_colors.setdefault(f.Located(TopLoc_Location()),own)
+            face_colors.setdefault(f.Located(TopLoc_Location()).Oriented(TopAbs_FACE_FORWARD),own)
             ex.Next()
 labels=TDF_LabelSequence()
 shape_tool.GetShapes(labels)
@@ -76,7 +76,7 @@ while it.More():
     tri = BRep_Tool.Triangulation_s(face,loc)
     if tri is not None and tri.NbTriangles():
         base = len(vertices)
-        rgb = color_for(face) or face_colors.get(face.Located(TopLoc_Location())) or [0.55,0.55,0.55]
+        rgb = color_for(face) or face_colors.get(face.Located(TopLoc_Location()).Oriented(TopAbs_FACE_FORWARD)) or [0.55,0.55,0.55]
         for i in range(1,tri.NbNodes()+1):
             point = tri.Node(i).Transformed(loc.Transformation())
             vertices.append([round(v-c,5) for v,c in zip((point.X(),point.Y(),point.Z()),center)])

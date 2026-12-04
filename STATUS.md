@@ -153,3 +153,5 @@ Owner enabled Pages GitHub Actions source after first attempt failed at configur
 ## Owner website QA: targeted 3D remediation
 
 Owner liked site overall but rejected slow monochrome 3D view. Replacing CPU per-triangle sort/draw with one static WebGL2 vertex buffer, depth test, shader lighting and coalesced animation frames. Attempt native STEP material extraction via XCAF, require four distinct source colors, retain unchanged actual CAD geometry. Browser test adapted to WebGL and screenshot. CI pending; do not redeploy until verified. No other website or hardware expansion. Actual GPU performance on owner's Firefox not yet verified.
+
+WebGL remediation first CI 47448525707 stopped in STEP color extraction: OCP binding GetColor expects a shape, not label. Corrected label overload to static GetColor_s and normalized face orientation for color lookup. All five hardware workflows passed; browser stage not reached. Existing public site unchanged. Next verify native color extraction and WebGL browser smoke.
