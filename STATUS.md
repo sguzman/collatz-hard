@@ -29,3 +29,7 @@ Future direction requested by owner: a public project website showcasing verifie
 ## Fourth CI results
 
 At c550091: both workflows PASS. KiCad 9.0.9 ERC 0 errors / 0 warnings, 123 physical pins match canonical map. PDF and XML exported. G3 automated electrical checks pass; visual and physical component review still required. Evidence: https://github.com/sguzman/collatz-hard/actions/runs/47358854394 . Next: native interactive logic model, followed by footprint and board design.
+
+## Interactive logic candidate
+
+G2: authored native Logisim Evolution CH04.circ with 49 elementary gates, named tunnels, 4 input pins and 6 output pins; 16-state vector included. Independent evaluation of the authored gate graph passed 16/16. Native file loading, exact gate terminal geometry, CLI option and test-vector execution remain unverified; CI added. Next: inspect native test results, correct geometry/tooling as needed, then advance PCB design. No physical layout yet.
