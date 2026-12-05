@@ -44,3 +44,7 @@ Public site successfully deployed at https://sguzman.github.io/collatz-hard/ via
 Owner accepted general website presentation, rejected original monochrome CPU viewer. Replacement WebGL2 renderer uses one static GPU buffer, depth buffer, scheduled frames, original STEP geometry and nine colors (native substrate, illustrative component-family palette; STEP lacks original component colors). CI 47451018229 and actual model screenshot review passed. New deployment pending. Owner must verify perceived smoothness/appearance; no new features beyond this remediation.
 
 WebGL remediation public deployment verified in run 47451756869. Final owner QA is limited to appearance and rotation responsiveness of the updated model. Remaining website already accepted. No further features planned.
+
+## Final acceptance
+
+Owner approved the revised colored WebGL model after live review on 2026-12-05 UTC. General website presentation previously accepted. W0–W7 closed for approved compact hardware gallery scope. No measured frame-rate claim; no further work planned. Hardware remains frozen.

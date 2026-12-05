@@ -40,4 +40,6 @@ Educational presentation phase authorized. See [website roadmap](docs/website-ro
 
 ## Live hardware gallery
 
-[Open Collatz Hard](https://sguzman.github.io/collatz-hard/) — interactive stable-state circuit, native schematic and board views, genuine rotatable STEP-derived mesh and engineering files. Published and HTTP verified on 2026-12-04 ([deployment](https://github.com/sguzman/collatz-hard/actions/runs/47447323808)). [Browser verification](https://github.com/sguzman/collatz-hard/actions/runs/47445257212). Digital study only. Owner website review pending.
+[Open Collatz Hard](https://sguzman.github.io/collatz-hard/) — interactive stable-state circuit, native schematic and board views, genuine rotatable STEP-derived mesh and engineering files. Published and HTTP verified on 2026-12-04 ([deployment](https://github.com/sguzman/collatz-hard/actions/runs/47447323808)). [Browser verification](https://github.com/sguzman/collatz-hard/actions/runs/47445257212). Digital study only. Owner accepted the website, including the revised colored WebGL viewer.
+
+Final owner acceptance recorded 2026-12-05 UTC. [Live gallery](https://sguzman.github.io/collatz-hard/) · [Final deployment](https://github.com/sguzman/collatz-hard/actions/runs/47451756869). Project closed for the approved digital scope.

@@ -167,3 +167,7 @@ At eee9c8a all six latest workflows passed. Website build 47451018229 extracted 
 ## WebGL remediation deployed — final targeted owner QA
 
 Deployment run 47451756869 completed successfully at 00:05 UTC 2026-12-05; public HTTP verification confirmed HTML, 62,056-triangle mesh with nine colors, WebGL2 renderer source and board image at https://sguzman.github.io/collatz-hard/. All five associated hardware workflows also passed. Owner previously accepted the rest of the website. Only targeted visual/smoothness acceptance of the new 3D viewer remains. No measured owner GPU performance, no exact component material fidelity, no silkscreen in mesh. Stop pending owner feedback; no additional work authorized.
+
+## Project closed — owner acceptance, 2026-12-05 UTC
+
+Owner reviewed deployed colored WebGL board and explicitly approved its improved appearance (screenshot and positive feedback). Earlier general site presentation was already accepted. Hardware and website campaigns are complete for the approved digital scope. Deployment 47451756869 and browser build 47451018229 passed. Owner did not separately report measured frame rate or explicitly confirm rotation smoothness; no quantitative GPU performance claim. No further work planned. Nix lock/devshell and physical hardware qualification remain unverified; illustrative component colors and absent interactive silkscreen are documented limitations. Resume only on new owner authorization.
