@@ -38,3 +38,7 @@ W1–W5 implemented; W6 automated Chromium smoke passed in 47445257212. Screensh
 ## W7 deployment result
 
 Public site successfully deployed at https://sguzman.github.io/collatz-hard/ via run 47447323808 attempt 2. All automated checks complete. Owner review pending. Known limits: monochrome STEP tessellation, Chromium smoke only, no performance benchmark, screenshot visual review outstanding. For maintenance, rebuild/test and update the pinned artifact run ID in deploy-site.yml; Actions artifact retention applies. No new features planned.
+
+## Targeted owner QA remediation
+
+Owner accepted general website presentation, rejected original monochrome CPU viewer. Replacement WebGL2 renderer uses one static GPU buffer, depth buffer, scheduled frames, original STEP geometry and nine colors (native substrate, illustrative component-family palette; STEP lacks original component colors). CI 47451018229 and actual model screenshot review passed. New deployment pending. Owner must verify perceived smoothness/appearance; no new features beyond this remediation.
